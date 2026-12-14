@@ -1,0 +1,21 @@
+<div class="card ui" id="signPanel">
+  <h2 style="margin-top:0;font-family:inherit;font-size:18px">Sign as {{CLIENT_NAME}}</h2>
+  <p class="small">Company: {{CLIENT_COMPANY}} · Email recorded: {{CLIENT_EMAIL}}</p>
+  <div class="field"><label for="title">Title</label><input id="title" type="text" placeholder="e.g. Owner" value="Owner"/></div>
+  <div class="field"><label for="typedName">Type your full legal name</label><input id="typedName" type="text" value="{{CLIENT_NAME}}"/></div>
+  <div class="field">
+    <label>Signature</label>
+    <div class="tabs">
+      <button type="button" class="tab on" id="tabDraw" onclick="setMode('draw')">Draw</button>
+      <button type="button" class="tab" id="tabType" onclick="setMode('type')">Type</button>
+    </div>
+    <div id="drawWrap"><canvas id="sigCanvas" width="800" height="160"></canvas></div>
+    <div id="typeWrap" style="display:none;padding:24px;border:1px dashed var(--line);border-radius:8px;font-family:Segoe Script, Bradley Hand, cursive;font-size:36px;min-height:80px"></div>
+    <div class="actions"><button type="button" class="secondary" onclick="clearSig()">Clear signature</button></div>
+  </div>
+  <label class="check"><input id="consent" type="checkbox"/> <span>I agree to use electronic records and signatures, I have read this Domain and Hosting Ownership Agreement, and I intend this to be my electronic signature binding NoLIMIT Performance, LLC.</span></label>
+  <div class="actions">
+    <button type="button" class="primary" id="submitBtn" onclick="submitSign()">Sign agreement</button>
+  </div>
+  <div id="msg" class="err" style="display:none"></div>
+</div>
